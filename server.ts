@@ -1,7 +1,12 @@
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
+
+// Derive __filename and __dirname safely for ESM
+const __filename = typeof fileURLToPath === 'function' ? fileURLToPath(import.meta.url) : '';
+const __dirname = __filename ? path.dirname(__filename) : process.cwd();
 
 interface Lead {
   fullName: string;
@@ -96,7 +101,7 @@ async function startServer() {
     }
   });
 
-  // Vite middleware in development vs static file server in production
+  // Vite middleware for development vs static asset serving in production
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
